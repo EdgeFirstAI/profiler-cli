@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.23.0] - 2027-01-01
+
+### Added
+
+- **Synaptics SL1680 boards can profile `.synap` models on the NPU.** The model input and outputs are shared with the NPU without copies, and a run on a board without DMA-BUF support copies them instead and says so. The labels and decoder configuration are read from the model bundle, so detection models produce predictions and accuracy metrics. Linux builds include the backend, and the linux-aarch64 release archives and wheels ship its shim library (`libedgefirst_synap.so`); the SyNAP runtime itself comes from the board's image, such as `torizon/tensorflow-lite-sl1680`.
+- **Rockchip boards such as the RK3588 can profile `.rknn` models on the NPU.** Inference runs across the NPU cores, and the model input and outputs are shared with the NPU without copies. Linux builds include the backend; the RKNN runtime (`librknnrt.so`) comes from the board. `EDGEFIRST_RKNN_*` environment variables select core placement and the I/O path; see RKNN.md.
+
+### Changed
+
+- **A SAHI tile that cannot be merged into its parent frame no longer stops the run.** The profiler drops that frame, reports an error and continues.
+
+### Fixed
+
+- **QNN runs on Qualcomm no longer fail when `EFPI_ORT_LOG_LEVEL=verbose`.** The QNN execution provider registers zero-copy shared memory incorrectly when it logs at verbose, so at that level the profiler turns zero-copy off and prints a warning. Every other log level keeps zero-copy on.
+
 ## [1.22.0] - 2026-11-23
 
 ### Added
