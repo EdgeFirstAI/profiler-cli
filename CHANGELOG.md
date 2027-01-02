@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.23.1] - 2027-01-01
+
+### Fixed
+
+- **RK3588 runs of quantized `.rknn` models with per-scale outputs no longer report zero detections.** A model whose file carries its decoder configuration failed to decode every frame on the default zero-copy I/O path and scored 0 AP; only `EDGEFIRST_RKNN_IO=copy` worked.
+- **The release SBOM lists every dependency the Linux builds ship.** The `sbom.json` published with 1.23.0 left out some that only the Linux vendor backends use.
+
 ## [1.23.0] - 2027-01-01
 
 ### Added

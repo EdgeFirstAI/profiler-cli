@@ -17,13 +17,16 @@ Apache-2.0 Interface Libraries
 
 These libraries are original works of Au-Zone Technologies Inc. They
 are licensed under the Apache License, Version 2.0, and not under the
-terms in LICENSE. The Linux aarch64 release archive and wheel ship them
-with the license text in LICENSE-APACHE:
+terms in LICENSE. The Linux release archives and wheels ship them with
+the license text in LICENSE-APACHE:
 
-    libedgefirst_synap.so
+    libedgefirst_hailort.so (x86_64 and aarch64)
         Copyright (c) 2026 Au-Zone Technologies Inc.
 
-    libtrt_shim.so
+    libedgefirst_synap.so (aarch64)
+        Copyright (c) 2026 Au-Zone Technologies Inc.
+
+    libtrt_shim.so (aarch64)
         Copyright (c) 2026 Au-Zone Technologies Inc.
 
 Installer Scripts
@@ -331,6 +334,7 @@ license the release license check applies to it:
     lab                                   MIT
     lazy_static                           MIT OR Apache-2.0
     libc                                  MIT OR Apache-2.0
+    libedgefirst_hailort                  Apache-2.0
     libedgefirst_synap                    Apache-2.0
     libloading                            ISC
     libm                                  MIT
